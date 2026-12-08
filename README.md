@@ -1,12 +1,14 @@
 # QUIC Stacks for Deep Space
 
-QUIC can not be used as is for deep space use case. The stack needs to be configured with the right knobs. This document list some QUIC stacks and their readiness for having the right knobs. Most QUIC stacks have plenty of options for configuration, but sometimes lacks some to be exposed. QUIC profiling for deep space is discussed in details in [draft-ietf-tiptop-quic-profile](https://datatracker.ietf.org/doc/draft-ietf-tiptop-quic-profile/). An exhaustive [list of QUIC stacks](https://github.com/quicwg/quicwg.github.io/blob/main/implementations.md) is available as well as an [interoperability table](https://interop.seemann.io).
+QUIC can not be used as is for deep space use case (except for direct Moon connectivity, see below). The stack needs to be configured with the right knobs. This document list some QUIC stacks and their readiness for having the right knobs. Most QUIC stacks have plenty of options for configuration, but sometimes lacks some to be exposed. QUIC profiling for deep space is discussed in details in [draft-ietf-tiptop-quic-profile](https://datatracker.ietf.org/doc/draft-ietf-tiptop-quic-profile/). An exhaustive [list of QUIC stacks](https://github.com/quicwg/quicwg.github.io/blob/main/implementations.md) is available as well as an [interoperability table](https://interop.seemann.io).
+
+However, for direct, aka without intermittence, Earth-Moon connectivity where the RTT < 3 seconds, then QUIC works, even with standard congestion controllers, but is less optimized, by unneeded retransmissions, specially at the beginning of the connection. If the QUIC stack is configured with the right values, then those unneeded retransmissions are not done.
 
 ## Required Configuration Options
 The following are the key required configuration options that should be exposed in the API of the QUIC stack:
 * initial_rtt: sets the expected RTT of the connection at start
 * max_idle_timeout: sets the duration when if the other peer has not sent anything, it closes the connection
-* congestion controller: on Internet, congestion controller have fast closed loop to react to congestion. In deep space, with seconds, minutes or hours of delay, closed loop can't be achieved. However, in deep space, orchestration enables trafic engineering to (tentatively) avoid congestion. So in deep space, an open-loop rate-based controller or similar is more appropriate, unless the delays are small, such as direct connectivity to Moon, in which case, standard congestion controllers do work, but are less optimized.
+* congestion controller: on Internet, congestion controller have fast closed loop to react to congestion. In deep space, with seconds, minutes or hours of delay, fast closed loop and reaction can't be achieved. However, in deep space, orchestration enables trafic engineering to avoid congestion by design. So in deep space, an open-loop rate-based controller or similar is more appropriate, unless the delays are small, such as direct connectivity to Moon, in which case, standard congestion controllers do work, but are less optimized.
 
 There are many other options to configure but the listed ones above are the most important.
 

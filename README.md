@@ -2,7 +2,7 @@
 
 QUIC can not be used as is for deep space use case (except for direct Moon connectivity, see below). The stack needs to be configured with the right knobs. This document list some QUIC stacks and their readiness for having the right knobs. Most QUIC stacks have plenty of options for configuration, but sometimes lacks some to be exposed. QUIC profiling for deep space is discussed in details in [draft-ietf-tiptop-quic-profile](https://datatracker.ietf.org/doc/draft-ietf-tiptop-quic-profile/). An exhaustive [list of QUIC stacks](https://github.com/quicwg/quicwg.github.io/blob/main/implementations.md) is available as well as an [interoperability table](https://interop.seemann.io).
 
-However, for direct, aka without intermittence, Earth-Moon connectivity where the RTT < 3 seconds, then QUIC works, even with standard congestion controllers, but is less optimized, by unneeded retransmissions, specially at the beginning of the connection. If the QUIC stack is configured with the right values, then those unneeded retransmissions are not done.
+However, for direct, aka without intermittence, Earth-Moon connectivity where the RTT < 3 seconds, then QUIC works, even with standard congestion controllers, but is less optimized, by unneeded retransmissions, specially at the beginning of the connection. If the QUIC stack is configured with the right values, then those unneeded retransmissions do not appear anymore.
 
 ## Required Configuration Options
 The following are the key required configuration options that should be exposed in the API of the QUIC stack:
@@ -18,7 +18,7 @@ It should be noted that neither the protocol itself nor the stack is modified. I
 
 The table reflects the main branch of each stack as of the time of the commit. 
 
-We have contributed through pull requests and patches the Quinn rate-based controller ([quinn-rs/quinn#2556][quinn-rate-pr]), the initial_rtt exposed API knob for both Cloudflare Quiche ([cloudflare/quiche#2053][cf-rtt-pr]) and Mozilla Neqo ([mozilla/neqo#2825][neqo-rtt-pr]), the initial_rtt settings of HAProxy ([haproxy/haproxy@00467fc][haproxy-rtt-commit]). The three pull requests and the patch were merged. We have also submitted the initial_rtt directive of nginx ([nginx/nginx#2104][nginx-rtt-pr]); this pull request is currently open. These are identified in the table.
+We have contributed through pull requests and patches the Quinn rate-based controller ([quinn-rs/quinn#2556][quinn-rate-pr]), the initial_rtt exposed API knob for both Cloudflare Quiche ([cloudflare/quiche#2053][cf-rtt-pr]) and Mozilla Neqo ([mozilla/neqo#2825][neqo-rtt-pr]), and the initial_rtt settings of HAProxy ([haproxy/haproxy@00467fc][haproxy-rtt-commit]). The pull requests and patches were merged. We have also submitted the initial_rtt directive of nginx ([nginx/nginx#2104][nginx-rtt-pr]). These are identified in the table.
 
 When a fork was needed to add a feature but it has not been submitted to or merged by the upstream maintainers, the fork, located in [github.com/deepspaceip](https://github.com/deepspaceip), is listed in the cell.
 

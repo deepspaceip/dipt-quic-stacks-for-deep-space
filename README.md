@@ -53,7 +53,8 @@ The following stacks expose max_idle_timeout but not initial_rtt: the initial RT
 | [quic-go](https://github.com/quic-go/quic-go) (Go) | No. Constant [`DefaultInitialRTT`][quicgo-rtt] = 100 ms | [`Config.MaxIdleTimeout`][quicgo-idle] | No | No. A single controller is [hard-coded][quicgo-cc] | NewReno |
 | AppleQuic (C, Objective-C, Swift; closed source, Network.framework) | No | [`NWProtocolQUIC.Options.idleTimeout`][apple-idle] | No | No | Not documented |
 
-Except for Quinn, Cloudflare quiche, Google QUICHE, Mozilla Neqo and Apple Swift Network Evolution, the stacks in both tables come from the QUIC working group [list of implementations](https://github.com/quicwg/quicwg.github.io/blob/main/implementations.md). In that list, Chromium uses Google QUICHE, and F5's implementation is closed source without public API documentation, so it is not in the table.
+To contribute or send changes, please send email to [info@deepspaceip.net](mailto:info@deepspaceip.net) or submit and issue or PR against this repo.
+
 
 [quinn-rtt]: https://docs.rs/quinn/latest/quinn/struct.TransportConfig.html#method.initial_rtt
 [quinn-idle]: https://docs.rs/quinn/latest/quinn/struct.TransportConfig.html#method.max_idle_timeout
